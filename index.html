@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>Manga Zone Creator · Modern</title>
-    <!-- Google Fonts pour un style plus propre -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (gratuit) pour des icônes stylées -->
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -22,13 +22,15 @@
             background: #f5f7fb;
             color: #1e1e2f;
             line-height: 1.5;
+            overflow-x: hidden;
         }
 
-        /* header hero modern */
+        /* Header hero responsive */
         .hero {
             width: 100%;
-            height: 85vh;
-            min-height: 600px;
+            height: 90vh;
+            min-height: 500px;
+            max-height: 800px;
             background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 70%), 
                         url('https://i.ibb.co/zhHg9hkb/IMG-20251204-WA0007.jpg') center/cover no-repeat;
             display: flex;
@@ -36,25 +38,26 @@
             justify-content: center;
             text-align: center;
             position: relative;
-            isolation: isolate;
         }
 
         .hero-content {
+            width: 90%;
             max-width: 1000px;
-            padding: 2rem;
+            padding: 1rem;
         }
 
         .hero-content h1 {
-            font-size: clamp(3rem, 12vw, 7rem);
+            font-size: clamp(2.5rem, 15vw, 7rem);
             font-weight: 800;
-            line-height: 1;
+            line-height: 1.1;
             color: white;
             text-shadow: 0 10px 30px rgba(0,0,0,0.5);
             letter-spacing: -0.02em;
+            word-break: break-word;
         }
 
         .hero-content h1 span {
-            color: #ffb347; /* orange doux */
+            color: #ffb347;
             display: block;
             font-size: 0.5em;
             font-weight: 300;
@@ -66,49 +69,54 @@
             display: inline-block;
             background: rgba(255,255,255,0.15);
             backdrop-filter: blur(8px);
-            padding: 0.75rem 2rem;
+            padding: 0.75rem 1.5rem;
             border-radius: 60px;
             color: white;
             font-weight: 500;
             border: 1px solid rgba(255,255,255,0.2);
             margin-top: 2rem;
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            max-width: 90%;
         }
 
-        /* conteneur principal */
+        /* Main container responsive */
         main {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 1rem;
         }
 
-        /* carte d'intro */
+        @media (min-width: 768px) {
+            main {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Intro card */
         .intro-card {
             background: white;
             border-radius: 32px;
-            padding: 2.5rem 2rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1);
-            margin: -4rem auto 4rem;
+            margin: -3rem auto 3rem;
             position: relative;
             z-index: 10;
-            border: 1px solid rgba(0,0,0,0.02);
+            width: 95%;
+            max-width: 800px;
         }
 
         .intro-card a {
             color: #1e1e2f;
             text-decoration: none;
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 4vw, 1.2rem);
             font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .intro-card a:hover {
-            color: #ff8c42;
+            word-break: break-word;
         }
 
         .intro-card p {
-            font-size: 2rem;
+            font-size: clamp(1.5rem, 6vw, 2rem);
             font-weight: 700;
             margin-top: 0.5rem;
             background: linear-gradient(135deg, #ff8c42, #f9d423);
@@ -116,11 +124,11 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* titres de section */
+        /* Section title */
         .section-title {
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
             font-weight: 700;
-            margin: 4rem 0 2rem;
+            margin: 3rem 0 1.5rem;
             position: relative;
             display: inline-block;
         }
@@ -135,12 +143,24 @@
             border-radius: 5px;
         }
 
-        /* grille moderne pour les cartes */
+        /* Grille responsive */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 640px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         .manga-card {
@@ -148,48 +168,51 @@
             border-radius: 28px;
             overflow: hidden;
             box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1);
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border: 1px solid rgba(255,255,255,0.5);
-            backdrop-filter: blur(2px);
-            display: flex;
-            flex-direction: column;
+            transition: transform 0.3s ease;
+            width: 100%;
         }
 
         .manga-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 30px 50px -15px rgba(0,0,0,0.2);
+            transform: translateY(-8px);
         }
 
         .manga-card img {
             width: 100%;
-            height: 240px;
+            height: 220px;
             object-fit: cover;
-            transition: transform 0.6s;
-        }
-
-        .manga-card:hover img {
-            transform: scale(1.05);
+            display: block;
         }
 
         .card-content {
-            padding: 1.8rem 1.5rem 2rem;
-            font-size: 1rem;
+            padding: 1.5rem;
+            font-size: 0.95rem;
             color: #2d2d3a;
-            font-weight: 400;
-            background: white;
-            flex: 1;
         }
 
-        /* scroll horizontal modern (snap) */
+        @media (min-width: 768px) {
+            .card-content {
+                font-size: 1rem;
+                padding: 1.8rem;
+            }
+        }
+
+        /* SCROLL HORIZONTAL CORRIGÉ - version robuste */
+        .scroll-container {
+            width: 100%;
+            margin: 2rem 0;
+            position: relative;
+        }
+
         .scroll-x {
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            padding: 1.5rem 0.5rem 2rem;
-            margin: 2rem 0;
+            padding: 1rem 0.25rem 1.5rem;
+            -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
             scrollbar-color: #ffb347 #e0e0e0;
+            width: 100%;
         }
 
         .scroll-x::-webkit-scrollbar {
@@ -206,27 +229,44 @@
 
         .scroll-item {
             scroll-snap-align: start;
-            flex: 0 0 220px;
+            flex: 0 0 180px;
             background: white;
-            border-radius: 30px;
-            padding: 1rem 1rem 1.5rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            transition: 0.2s;
+            border-radius: 24px;
+            padding: 0.8rem 0.8rem 1.2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
             text-align: center;
             font-weight: 600;
-            color: #1e1e2f;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 480px) {
+            .scroll-item {
+                flex: 0 0 200px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .scroll-item {
+                flex: 0 0 220px;
+                font-size: 1rem;
+            }
         }
 
         .scroll-item img {
             width: 100%;
-            height: 220px;
+            height: 160px;
             object-fit: cover;
-            border-radius: 22px;
+            border-radius: 18px;
             margin-bottom: 0.8rem;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
         }
 
-        /* badges / petites infos */
+        @media (min-width: 480px) {
+            .scroll-item img {
+                height: 180px;
+            }
+        }
+
+        /* Chip */
         .chip {
             background: #f0f3f8;
             padding: 0.5rem 1.2rem;
@@ -234,33 +274,41 @@
             display: inline-block;
             font-weight: 500;
             margin: 1rem 0;
+            font-size: 0.9rem;
         }
 
-        /* grille ronde (avis / portraits) */
+        /* Grille témoignages responsive */
         .testimonial-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        @media (min-width: 600px) {
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         .testimonial-card {
             background: white;
-            border-radius: 40px;
-            padding: 2rem 1.5rem;
+            border-radius: 30px;
+            padding: 2rem 1rem;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.02);
-            transition: all 0.2s;
-        }
-
-        .testimonial-card:hover {
-            box-shadow: 0 25px 40px -12px #ffb34760;
+            width: 100%;
         }
 
         .testimonial-card img {
-            width: 130px;
-            height: 130px;
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid white;
@@ -268,114 +316,138 @@
             margin-bottom: 1rem;
         }
 
-        .testimonial-card p {
-            font-size: 1.1rem;
-            color: #2d2d3a;
+        @media (min-width: 768px) {
+            .testimonial-card img {
+                width: 130px;
+                height: 130px;
+            }
         }
 
-        /* about card */
+        /* About card */
         .about-card {
             background: white;
-            border-radius: 40px;
-            padding: 3rem 2.5rem;
-            margin: 5rem 0;
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            margin: 3rem 0;
             box-shadow: 0 30px 50px -20px rgba(0,0,0,0.15);
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .about-card {
+                padding: 3rem 2.5rem;
+                border-radius: 40px;
+            }
         }
 
         .about-card h1 {
-            font-size: 2.8rem;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
             font-weight: 700;
             margin-bottom: 1.5rem;
+            line-height: 1.2;
         }
 
         .about-card i {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
             line-height: 1.6;
-            color: #2d2d3a;
-        }
-
-        .about-card b {
-            color: #ff8c42;
         }
 
         .btn-wa {
             display: inline-block;
             background: #25D366;
             color: white;
-            padding: 1rem 2.5rem;
+            padding: 0.9rem 2rem;
             border-radius: 60px;
             font-weight: 600;
             text-decoration: none;
-            margin: 2rem 0 1rem;
-            transition: 0.2s;
-            box-shadow: 0 10px 20px -8px #25D36680;
-        }
-        .btn-wa:hover {
-            background: #20b859;
-            transform: scale(1.02);
+            margin: 1.5rem 0 0.5rem;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            width: auto;
+            max-width: 100%;
         }
 
-        /* footer moderne */
+        /* Footer */
         .modern-footer {
             background: #12121a;
             color: #d0d0e0;
-            padding: 3rem 2rem;
-            margin-top: 5rem;
+            padding: 2.5rem 1.5rem;
+            margin-top: 4rem;
             text-align: center;
-            border-radius: 40px 40px 0 0;
+            width: 100%;
         }
 
         .footer-icons {
             display: flex;
-            gap: 1.5rem;
+            gap: 1.2rem;
             justify-content: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
         }
 
         .footer-icons a {
             background: #2a2a3a;
-            width: 55px;
-            height: 55px;
-            border-radius: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: 0.2s;
         }
 
-        .footer-icons a:hover {
-            background: #ff8c42;
-            transform: translateY(-5px);
-        }
-
         .footer-icons img {
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
             filter: brightness(0) invert(1);
         }
 
-        .modern-footer p {
-            margin: 1rem 0;
-            font-size: 1rem;
+        /* Bouton commander */
+        .commander-btn {
+            display: inline-block;
+            background: #ff8c42;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: clamp(0.9rem, 4vw, 1rem);
         }
 
-        .modern-footer a {
-            color: #ffb347;
-            text-decoration: none;
-            font-weight: 500;
+        /* Utilitaires */
+        .flex-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 640px) {
+            .flex-wrap {
+                flex-direction: row;
+                justify-content: space-between;
+            }
         }
 
         hr.modern-hr {
             border: none;
             height: 2px;
             background: linear-gradient(90deg, transparent, #ffb34770, transparent);
-            margin: 2.5rem 0;
+            margin: 2rem 0;
+            width: 100%;
+        }
+
+        /* Correction overflow */
+        img {
+            max-width: 100%;
+            height: auto;
         }
     </style>
 </head>
 <body>
 
-    <!-- HERO ultra moderne -->
+    <!-- HERO -->
     <div class="hero">
         <div class="hero-content">
             <h1>
@@ -388,87 +460,108 @@
     </div>
 
     <main>
-        <!-- intro card dynamique -->
+        <!-- intro card -->
         <div class="intro-card">
             <a href="#"><i class="fas fa-code"></i> Development web: site manga · MangaZoneCreator</a>
             <p id="toi"></p>
         </div>
 
-        <!-- Personnages manga titre -->
+        <!-- Personnages manga -->
         <h2 class="section-title">Personnages manga</h2>
 
-        <!-- grid cartes principales -->
+        <!-- grid cartes -->
         <div class="card-grid">
-            <!-- carte 1 -->
             <div class="manga-card">
-                <img src="https://i.ibb.co/35ZcCT2L/IMG-20251208-WA0015.jpg" alt="manga art">
+                <img src="https://i.ibb.co/35ZcCT2L/IMG-20251208-WA0015.jpg" alt="manga art" loading="lazy">
                 <div class="card-content">
-                    <i class="fas fa-paint-brush" style="color:#ff8c42; font-size:1.4rem; margin-bottom:0.5rem; display:block;"></i>
+                    <i class="fas fa-paint-brush" style="color:#ff8c42; font-size:1.2rem; margin-bottom:0.5rem; display:block;"></i>
                     Mangas faits à la main avec tous les soins possibles pour la jouissance de votre vue.
                 </div>
             </div>
-            <!-- carte 2 -->
             <div class="manga-card">
-                <img src="https://i.ibb.co/VY8zQKw1/IMG-20251204-WA0008.jpg" alt="personnages">
+                <img src="https://i.ibb.co/VY8zQKw1/IMG-20251204-WA0008.jpg" alt="personnages" loading="lazy">
                 <div class="card-content">
-                    <i class="fas fa-user-astronaut" style="color:#ff8c42; font-size:1.4rem; margin-bottom:0.5rem; display:block;"></i>
+                    <i class="fas fa-user-astronaut" style="color:#ff8c42; font-size:1.2rem; margin-bottom:0.5rem; display:block;"></i>
                     Des personnages des B.D dessinés à votre description et goût.
                 </div>
             </div>
-            <!-- carte 3 -->
             <div class="manga-card">
-                <img src="https://i.ibb.co/jPYybXD4/IMG-20251204-WA0005.jpg" alt="bd jeunesse">
+                <img src="https://i.ibb.co/jPYybXD4/IMG-20251204-WA0005.jpg" alt="bd jeunesse" loading="lazy">
                 <div class="card-content">
-                    <i class="fas fa-child" style="color:#ff8c42; font-size:1.4rem; margin-bottom:0.5rem; display:block;"></i>
+                    <i class="fas fa-child" style="color:#ff8c42; font-size:1.2rem; margin-bottom:0.5rem; display:block;"></i>
                     Divers personnages, si vous voulez des bandes dessinées Jeunesse et personnelles.
                 </div>
             </div>
         </div>
 
-        <!-- petit message + hr -->
-        <div style="text-align: center; margin: 2rem 0 1rem;">
+        <!-- message -->
+        <div style="text-align: center;">
             <span class="chip"><i class="far fa-gem"></i> Ce n'est pas encore fini avec nos incroyables dessins</span>
         </div>
         <hr class="modern-hr">
 
-        <!-- zone scrollable horizontale -->
-        <h2 class="section-title" style="font-size:2rem;">Galerie Créative</h2>
-        <div class="scroll-x">
-            <div class="scroll-item"><img src="https://i.ibb.co/pvq9kn7Y/IMG-20260114-WA0010.jpg" alt="">Créativité</div>
-            <div class="scroll-item"><img src="https://i.ibb.co/27D0FQJv/IMG-20260114-WA0005.jpg" alt="">Incontournable</div>
-            <div class="scroll-item"><img src="https://i.ibb.co/LXpWScQ9/IMG-20260114-WA0013.jpg" alt="">Conquête</div>
-            <div class="scroll-item"><img src="https://i.ibb.co/d0N3ZjC3/IMG-20260114-WA0003.jpg" alt="">Artistique</div>
-            <div class="scroll-item"><img src="https://i.ibb.co/chzPSBS3/IMG-20260114-WA0007.jpg" alt="">Compétition</div>
-            <div class="scroll-item"><img src="https://i.ibb.co/fzPfrv0n/IMG-20260114-WA0000.jpg" alt="">Exposition</div>
+        <!-- SCROLL HORIZONTAL - 100% fonctionnel et responsive -->
+        <h2 class="section-title" style="font-size:clamp(1.5rem,5vw,2rem);">Galerie Créative</h2>
+        
+        <div class="scroll-container">
+            <div class="scroll-x">
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/pvq9kn7Y/IMG-20260114-WA0010.jpg" alt="" loading="lazy">
+                    Créativité
+                </div>
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/27D0FQJv/IMG-20260114-WA0005.jpg" alt="" loading="lazy">
+                    Incontournable
+                </div>
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/LXpWScQ9/IMG-20260114-WA0013.jpg" alt="" loading="lazy">
+                    Conquête
+                </div>
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/d0N3ZjC3/IMG-20260114-WA0003.jpg" alt="" loading="lazy">
+                    Artistique
+                </div>
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/chzPSBS3/IMG-20260114-WA0007.jpg" alt="" loading="lazy">
+                    Compétition
+                </div>
+                <div class="scroll-item">
+                    <img src="https://i.ibb.co/fzPfrv0n/IMG-20260114-WA0000.jpg" alt="" loading="lazy">
+                    Exposition
+                </div>
+            </div>
         </div>
 
         <hr class="modern-hr">
 
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 2rem 0;">
-            <p style="color: #2563eb; font-weight: 600; font-size: 1.2rem;"><i class="fas fa-hand-sparkles"></i> Nos dessins sont faits à la main, avec expertise.</p>
+        <!-- Bouton WhatsApp et texte -->
+        <div class="flex-wrap">
+            <p style="color: #2563eb; font-weight: 600; font-size:clamp(1rem,4vw,1.2rem);">
+                <i class="fas fa-hand-sparkles"></i> Nos dessins sont faits à la main, avec expertise.
+            </p>
             <a href="https://wa.me/243842302080" class="btn-wa"><i class="fab fa-whatsapp"></i> Tu veux avoir ta propre BD?</a>
         </div>
 
-        <!-- section témoignages / portraits (long div) -->
+        <!-- Témoignages -->
         <div class="testimonial-grid">
             <div class="testimonial-card">
-                <img src="https://i.ibb.co/1tDXqMRC/IMG-20260113-200032-786.jpg" alt="">
+                <img src="https://i.ibb.co/1tDXqMRC/IMG-20260113-200032-786.jpg" alt="" loading="lazy">
                 <p><strong>Magazonecreator</strong><br>vous réalise des œuvres</p>
             </div>
             <div class="testimonial-card">
-                <img src="https://i.ibb.co/gL0vnVtR/IMG-20260113-200311-857.jpg" alt="">
+                <img src="https://i.ibb.co/gL0vnVtR/IMG-20260113-200311-857.jpg" alt="" loading="lazy">
                 <p><strong>Design et style approprié</strong><br>: expérience</p>
             </div>
             <div class="testimonial-card">
-                <img src="https://i.ibb.co/x85ZjfRm/IMG-20260114-WA0012.jpg" alt="">
+                <img src="https://i.ibb.co/x85ZjfRm/IMG-20260114-WA0012.jpg" alt="" loading="lazy">
                 <p><strong>imagination à l'œuvre artistique</strong></p>
             </div>
         </div>
 
-        <!-- about us moderne -->
-        <div class="about-card" id="moi">
+        <!-- About us -->
+        <div class="about-card">
             <h1><i class="fas fa-mask" style="color: #ff8c42;"></i> Qu'est ce que <b>MangaCreatorZone</b>?</h1>
-            <i style="font-weight:350;">
+            <i>
                 Comme indiqué par son nom, <b>MangaCreatorZone</b> est une place de création d'oeuvres artistiques personnalisée pour des fins de divertissement et plaisir visuel.
                 <br><br>
                 Dans ce site nous vous donnons une petite aperçue de ce que nous réalisons réellement et à mains nues pour pousser votre curiosité plus loin.
@@ -477,12 +570,12 @@
                 <br><br>
                 Et pour finir, contactez-nous pour vos dessins et oeuvres que aimeriez réaliser: un portrait pour votre anniversaire, des dessins personnalisés,...
             </i>
-            <br><br>
-            <a href="https://wa.me/243842302080" style="display:inline-block; background:#ff8c42; color:white; padding:0.8rem 2rem; border-radius:40px; text-decoration:none; font-weight:600;"><i class="fab fa-whatsapp"></i> Commander maintenant</a>
+            <br>
+            <a href="https://wa.me/243842302080" class="commander-btn"><i class="fab fa-whatsapp"></i> Commander maintenant</a>
         </div>
     </main>
 
-    <!-- footer ultra moderne -->
+    <!-- Footer -->
     <footer class="modern-footer">
         <div class="footer-icons">
             <a href="https://api.whatsapp.com/send?text=Viens%20voir%20mon%20site%20:%20https://botolo40.github.io/new%20time" onclick="go()"><img src="https://i.ibb.co/RTgC8bnm/1944502.png" alt="whatsapp"></a>
@@ -490,13 +583,20 @@
         </div>
         <p><i class="fas fa-rocket"></i> Let's develop skills for future</p>
         <p>copyright © <b id="lui" style="color: #ffb347;"></b> web development</p>
-        <p>Designed by: <a href="tel:+243832151402">Léon BOTOLO</a></p>
-        <p style="font-size:0.9rem; opacity:0.8;">Manga Zone Creator · imagination sans limites</p>
+        <p>Designed by: <a href="tel:+243832151402" style="color:#ffb347;">Léon BOTOLO</a></p>
+        <p style="font-size:0.85rem; opacity:0.8; margin-top:1rem;">Manga Zone Creator · imagination sans limites</p>
     </footer>
 
     <script>
+        // Affichage de l'année dynamique
         document.getElementById("toi").innerHTML = new Date().getFullYear();
         document.getElementById("lui").textContent = new Date().getFullYear();
+        
+        // Fonction pour le partage WhatsApp (optionnel)
+        function go() {
+            // Rien de spécial, juste pour éviter une erreur si la fonction n'existe pas
+            return true;
+        }
     </script>
 </body>
 </html>
